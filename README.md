@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🛡️ SentinelCode
+# SentinelCode
 
-### Intelligent Code Security Analysis Framework
+### AN INTELLIGENT MULTI-LANGUAGE CODE SECURITY ANALYSIS FRAMEWORK FOR AUTOMATED VULNERABILITY DETECTION, RISK ASSESSMENT, AND AI-DRIVEN SECURITY RECOMMENDATIONS
 
 **Detect vulnerabilities. Score the risk. Fix them faster, in any programming language.**
 
@@ -17,19 +17,19 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
 **SentinelCode** is a full-stack web application for automated **vulnerability detection, risk assessment, and security recommendations** across source code in **any programming language**.
 
 It started as a research notebook, *"Intelligent Code Security Analysis Framework"*, and has been extended into a production-shaped app with authentication, scan history, an admin console, and an AI-powered security chatbot.
 
-> 💡 **Works fully offline.** AI features are optional. Without an API key, SentinelCode falls back to its rule-based engine and a local knowledge base.
+> **Works fully offline.** AI features are optional. Without an API key, SentinelCode falls back to its rule-based engine and a local knowledge base.
 
 ---
 
-## ✨ Features
+## Features
 
-### 🔍 Multi-Language SAST Engine
+### Multi-Language SAST Engine
 Detects **20 vulnerability classes** mapped to **CWE IDs** using language-agnostic pattern matching. It works on Python, Java, JavaScript/TypeScript, C/C++, PHP, Go, Ruby, C#, and more.
 
 <details>
@@ -47,21 +47,21 @@ Detects **20 vulnerability classes** mapped to **CWE IDs** using language-agnost
 
 </details>
 
-### 📊 Risk Scoring
+### Risk Scoring
 Each finding, and each scan overall, gets a **0–10 risk score** and a level of 🟢 LOW, 🟡 MEDIUM, 🟠 HIGH, or 🔴 CRITICAL. The score combines severity, exploitability, impact, and confidence.
 
-### 🤖 Optional AI Enrichment
+### Optional AI Enrichment
 When an admin configures a **Gemini** or **OpenAI** key, the top findings in each scan are enriched with:
-- 📝 A plain-language explanation
-- ⚔️ An attack scenario
-- ✅ A secure code rewrite
+- A plain-language explanation
+- An attack scenario
+- A secure code rewrite
 
-### 💬 Security Chatbot
+### Security Chatbot
 A floating assistant for every signed-in user. Ask about specific findings or general security concepts. It falls back to a local knowledge base when no AI provider is configured.
 
-### 👥 Role-Based Modules
+### Role-Based Modules
 
-| 👤 User Module | 🔑 Admin Module |
+| User Module | Admin Module |
 |---|---|
 | Sign up and sign in | **API Integration:** configure the AI provider for enrichment and chat |
 | Paste or upload code for analysis | **History:** browse all scans, filter by username and risk level |
@@ -70,18 +70,18 @@ A floating assistant for every signed-in user. Ask about specific findings or ge
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |:------|:-----------|
-| 🎨 **Frontend** | React 18 + Vite + Tailwind CSS |
-| ⚙️ **Backend** | Python + FastAPI |
-| 🗄️ **Database** | SQLite3 (via SQLAlchemy) |
-| 🔐 **Auth** | JWT (python-jose) + bcrypt |
+| **Frontend** | React 18 + Vite + Tailwind CSS |
+| **Backend** | Python + FastAPI |
+| **Database** | SQLite3 (via SQLAlchemy) |
+| **Auth** | JWT (python-jose) + bcrypt |
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 codesec-app/
@@ -113,9 +113,9 @@ codesec-app/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-### 1️⃣ Backend
+### Backend
 
 ```bash
 cd backend
@@ -125,11 +125,11 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-- 🗄️ The SQLite database `codesec.db` is created automatically on first run in `backend/`.
-- 🌐 API: `http://localhost:8000`
-- 📚 Interactive docs: `http://localhost:8000/docs`
+- The SQLite database `codesec.db` is created automatically on first run in `backend/`.
+- API: `http://localhost:8000`
+- Interactive docs: `http://localhost:8000/docs`
 
-### 2️⃣ Frontend
+### Frontend
 
 ```bash
 cd frontend
@@ -139,16 +139,16 @@ npm run dev
 
 Open **http://localhost:5173**. The Vite dev server proxies `/api` requests to the backend at `http://localhost:8000` (see `vite.config.js`).
 
-### 3️⃣ Sign In
+### Sign In
 
 | Role | Credentials |
 |:-----|:------------|
-| 🔑 **Admin** | Username: `Admin` · Password: `admin123` *(constant, as specified)* |
-| 👤 **User** | Create an account from the **Sign up** page |
+| **Admin** | Username: `Admin` · Password: `admin123` *(constant, as specified)* |
+| **User** | Create an account from the **Sign up** page |
 
 ---
 
-## 🤖 Configuring AI Enrichment *(optional)*
+## Configuring AI Enrichment *(optional)*
 
 1. Sign in as **Admin** and open **API Integration**.
 2. Choose a provider: **Gemini** or **OpenAI**.
@@ -157,19 +157,19 @@ Open **http://localhost:5173**. The Vite dev server proxies `/api` requests to t
 
 From then on, the top-risk findings in each new scan get an AI-generated explanation, attack scenario, and secure code example, and the chatbot uses the same provider for richer answers.
 
-> ✅ Everything still works without this step. The rule-based engine and the local chatbot are always available.
+> Everything still works without this step. The rule-based engine and the local chatbot are always available.
 
-> ⚠️ **Security note:** the research notebook this app was built from had a live-looking Gemini API key hardcoded in one cell. That key was **not** carried into this application. API keys here are always supplied by an admin at runtime and stored server-side, never committed to source. **If that notebook key is real, revoke it.**
+> **Security note:** the research notebook this app was built from had a live-looking Gemini API key hardcoded in one cell. That key was **not** carried into this application. API keys here are always supplied by an admin at runtime and stored server-side, never committed to source. **If that notebook key is real, revoke it.**
 
 ---
 
-## 🧠 How the Detection Engine Works
+## How the Detection Engine Works
 
 The scanner is intentionally a **line-based regex engine** rather than a per-language AST parser. That is what lets a single rule set generalize across every supported language without writing a separate parser for each.
 
 This mirrors the original research notebook, which used Python's `ast`/`re` modules for a 7-rule Python-focused prototype. This app keeps the same detection philosophy and risk formula while broadening the rule set to **20 vulnerability classes** with multi-language patterns.
 
-### 📐 Risk Score Formula
+### Risk Score Formula
 
 ```
 risk = 0.30 × severity + 0.30 × exploitability + 0.30 × impact + 0.10 × (confidence × 10)
